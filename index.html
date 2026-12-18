@@ -108,6 +108,39 @@
     p { margin-bottom: 0.8rem; }
 
     /* ── Publications ── */
+    .pub-filters:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .pub-filters { margin-bottom: 1.25rem; }
+    .pub-topics { margin-inline-start: 0.2rem; }
+    .pub-filter, .pub-topic {
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 0.25rem 0.65rem;
+      background: transparent;
+      color: var(--accent);
+      font: 0.77rem/1.4 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .pub-topic { padding: 0.12rem 0.5rem; white-space: nowrap; }
+    .pub-filter:hover, .pub-topic:hover { border-color: var(--accent); }
+    .pub-filter[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--bg);
+    }
+    .pub-filter:focus-visible, .pub-topic:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .pub-filter-count {
+      color: var(--muted);
+      margin-left: 0.35rem;
+      font: 0.77rem/1.4 system-ui, sans-serif;
+    }
     .pub-list { list-style: none; }
     .pub-list li {
       margin-bottom: 1.1rem;
@@ -251,10 +284,19 @@
 <section id="publications">
   <h2>Publications</h2>
 
+  <div class="pub-filters" role="group" aria-label="Publication filters" hidden>
+    <button type="button" class="pub-filter" data-filter="all" aria-pressed="true"><span data-lang="en">All</span><span data-lang="ja">すべて</span></button>
+    <button type="button" class="pub-filter" data-filter="quantum-tda" aria-pressed="false">Quantum TDA</button>
+    <button type="button" class="pub-filter" data-filter="complexity" aria-pressed="false">Complexity</button>
+    <button type="button" class="pub-filter" data-filter="gibbs-sampling" aria-pressed="false">Gibbs Sampling</button>
+    <button type="button" class="pub-filter" data-filter="topo-phases" aria-pressed="false">Topo Phases</button>
+    <span class="pub-filter-count" role="status"><span data-lang="en"></span><span data-lang="ja"></span></span>
+  </div>
+
   <ul class="pub-list">
 
     <!-- Featured publications -->
-    <li>
+    <li data-topics="gibbs-sampling">
       <span class="pub-year">2026</span>
       <span class="title">Recursive Operator Localization and Spectral Gap Descent via the Geometry of Local Spectral Expansion</span><br>
       <span class="meta">
@@ -264,7 +306,7 @@
       </span>
     </li>
 
-    <li>
+    <li data-topics="complexity topo-phases">
       <span class="pub-year">2026</span>
       <span class="title">Computational complexity of Berry phase estimation in topological phases of matter</span><br>
       <span class="meta">
@@ -275,7 +317,7 @@
       </span>
     </li>
 
-    <li>
+    <li data-topics="gibbs-sampling">
       <span class="pub-year">2026</span>
       <span class="title">Double Localization for Quantum Gibbs Sampler Gaps: From an Abstract Framework to Finite-Group Models</span><br>
       <span class="meta">
@@ -284,7 +326,7 @@
       </span>
     </li>
 
-    <li>
+    <li data-topics="quantum-tda complexity">
       <span class="pub-year">2026</span>
       <span class="title">Unweighted Gapped Clique Homology is QMA<sub>1</sub>-complete</span><br>
       <span class="meta">
@@ -293,7 +335,7 @@
       </span>
     </li>
 
-    <li>
+    <li data-topics="complexity topo-phases">
       <span class="pub-year">2026</span>
       <span class="title">Chern-number estimation: nearly optimal quantum algorithm and provable quantum speedup</span><br>
       <span class="meta">
@@ -302,7 +344,7 @@
       </span>
     </li>
 
-    <li>
+    <li data-topics="quantum-tda complexity">
       <span class="pub-year">2026</span>
       <span class="title">Towards Provable Quantum Advantage In Equivariant Homology</span><br>
       <span class="meta">
@@ -311,7 +353,7 @@
       </span>
     </li>
 
-    <li>
+    <li data-topics="quantum-tda complexity">
       <span class="pub-year">2026</span>
       <span class="title">Quantum Advantage in Topological Data Analysis via Mayer Homology</span><br>
       <span class="meta">
@@ -321,7 +363,7 @@
     </li>
 
     <!-- Peer-reviewed -->
-    <li>
+    <li data-topics="quantum-tda complexity">
       <span class="pub-year">2026</span>
       <span class="title">Provable Quantum Speedups for Computing Persistence in Topological Data Analysis</span><br>
       <span class="meta">
@@ -332,7 +374,7 @@
       </span>
     </li>
 
-    <li>
+    <li data-topics="quantum-tda">
       <span class="pub-year">2026</span>
       <span class="title">Quantum Walks on Simplicial Complexes and Harmonic Homology: Application to TDA with Superpolynomial Speedups</span><br>
       <span class="meta">
@@ -343,7 +385,7 @@
       </span>
     </li>
 
-    <li>
+    <li data-topics="complexity">
       <span class="pub-year">2023</span>
       <span class="title">Improved Hardness Results for the Guided Local Hamiltonian Problem</span><br>
       <span class="meta">
@@ -353,7 +395,7 @@
       </span>
     </li>
 
-    <li>
+    <li data-topics="quantum-tda">
       <span class="pub-year">2022</span>
       <span class="title">Quantum Algorithm for Persistent Betti Numbers and Topological Data Analysis</span><br>
       <span class="meta">
@@ -365,7 +407,7 @@
 
     <!-- Earlier preprints -->
 
-    <li>
+    <li data-topics="quantum-tda complexity">
       <span class="pub-year">2026</span>
       <span class="title">Complexity of Normalized Persistence Problems for Topological Data Analysis and Local Hamiltonians</span><br>
       <span class="meta">
@@ -374,7 +416,7 @@
       </span>
     </li>
 
-    <li>
+    <li data-topics="quantum-tda complexity">
       <span class="pub-year">2025</span>
       <span class="title">Computational Complexity of the Homology Problem with Orientable Filtration: MA-completeness</span><br>
       <span class="meta">
@@ -383,7 +425,7 @@
       </span>
     </li>
 
-    <li>
+    <li data-topics="complexity">
       <span class="pub-year">2019</span>
       <span class="title">Fine-Grained Quantum Supremacy Based on Orthogonal Vectors, 3-SUM and All-Pairs Shortest Paths</span><br>
       <span class="meta">
@@ -523,6 +565,56 @@
     document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
     document.documentElement.lang = lang;
   }
+</script>
+
+<script>
+  (() => {
+    const section = document.getElementById('publications');
+    const toolbar = section.querySelector('.pub-filters');
+    const filters = [...toolbar.querySelectorAll('button[data-filter]')];
+    const labels = new Map(filters.slice(1).map(button => [button.dataset.filter, button.textContent]));
+    const papers = [...section.querySelectorAll('.pub-list > li')].map(paper => ({
+      element: paper,
+      topics: (paper.dataset.topics || '').split(/\s+/).filter(topic => labels.has(topic)),
+    }));
+    const countEn = toolbar.querySelector('.pub-filter-count [data-lang="en"]');
+    const countJa = toolbar.querySelector('.pub-filter-count [data-lang="ja"]');
+
+    function filterBy(topic) {
+      let visible = 0;
+      for (const paper of papers) {
+        paper.element.hidden = topic !== 'all' && !paper.topics.includes(topic);
+        if (!paper.element.hidden) visible++;
+      }
+      for (const button of filters) {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === topic));
+      }
+      countEn.textContent = visible + (visible === 1 ? ' paper' : ' papers');
+      countJa.textContent = visible + '件';
+    }
+
+    for (const { element, topics } of papers) {
+      if (!topics.length) continue;
+      const chips = document.createElement('span');
+      chips.className = 'pub-topics';
+      for (const topic of topics) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'pub-topic';
+        chip.dataset.filter = topic;
+        chip.textContent = labels.get(topic);
+        chips.append(' ', chip);
+      }
+      element.querySelector('.meta').append(chips);
+    }
+
+    section.addEventListener('click', event => {
+      const button = event.target.closest('button[data-filter]');
+      if (button) filterBy(button.dataset.filter);
+    });
+    toolbar.hidden = false;
+    filterBy('all');
+  })();
 </script>
 
 </body>
